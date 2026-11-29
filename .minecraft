@@ -1,0 +1,6 @@
+{folder inecraft 
+op minecraft= /mc
+/mc /own
+ {own pc edition java
+###java --script###
+version /to own pp
