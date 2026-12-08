@@ -1,0 +1,241 @@
+name: Links Checker
+
+on:
+  ## Allow triggering this workflow manually via GitHub CLI/web
+  workflow_dispatch:
+
+  ## Run this workflow automatically every month
+  schedule:
+    - cron: '0 0 1 * *'
+
+## Only what the job needs: read the repo, write the report issue
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link_checker:
+    name: Check links and create automated issue if needed
+    runs-on: ubuntu-latest
+    env:
+      REPORT_FILE: links-report
+    steps:
+      ## Check out code using Git
+      ## Actions are pinned to a full commit SHA; the comment shows the release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check all links at README.md but skips translations files
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          output: ${{ env.REPORT_FILE }}
+          format: markdown
+          ## Do not fail this step on broken links
+          fail: false
+          failIfEmpty: false
+          ## Allow pages replying with 200 (Ok), 204 (No Content),
+          ## 206 (Partial Content) in at most 20 seconds with HTML content.
+          ## max-concurrency was 20, getting network errors
+          args: >-
+            --verbose
+            --accept 200,204,206
+            --header "Accept: text/html"
+            --timeout 20
+            --max-concurrency 3
+            --no-progress
+            README.md
+        env:
+          ## Avoid rate limiting when checking github.com links
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lychee's exit code
+        ## https://github.com/lycheeverse/lychee#exit-codes
+        run: echo Lychee exit with ${{ steps.lychee.outputs.exit_code }}
+
+      - name: Find the last report issue open
+        id: last_issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |name: Links Checker
+
+on:
+  ## Allow triggering this workflow manually via GitHub CLI/web
+  workflow_dispatch:
+
+  ## Run this workflow automatically every month
+  schedule:
+    - cron: '0 0 1 * *'
+
+## Only what the job needs: read the repo, write the report issue
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link_checker:
+    name: Check links and create automated issue if needed
+    runs-on: ubuntu-latest
+    env:
+      REPORT_FILE: links-report
+    steps:
+      ## Check out code using Git
+      ## Actions are pinned to a full commit SHA; the comment shows the release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check all links at README.md but skips translations files
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          output: ${{ env.REPORT_FILE }}
+          format: markdown
+          ## Do not fail this step on broken links
+          fail: false
+          failIfEmpty: false
+          ## Allow pages replying with 200 (Ok), 204 (No Content),
+          ## 206 (Partial Content) in at most 20 seconds with HTML content.
+          ## max-concurrency was 20, getting network errors
+          args: >-
+            --verbose
+            --accept 200,204,206
+            --header "Accept: text/html"
+            --timeout 20
+            --max-concurrency 3
+            --no-progress
+            README.md
+        env:
+          ## Avoid rate limiting when checking github.com links
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lychee's exit code
+        ## https://github.com/lycheeverse/lychee#exit-codes
+        run: echo Lychee exit with ${{ steps.lychee.outputs.exit_code }}
+
+      - name: Find the last report issue open
+        id: last_issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |name: Links Checker
+
+on:
+  ## Allow triggering this workflow manually via GitHub CLI/web
+  workflow_dispatch:
+
+  ## Run this workflow automatically every month
+  schedule:
+    - cron: '0 0 1 * *'
+
+## Only what the job needs: read the repo, write the report issue
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link_checker:
+    name: Check links and create automated issue if needed
+    runs-on: ubuntu-latest
+    env:
+      REPORT_FILE: links-report
+    steps:
+      ## Check out code using Git
+      ## Actions are pinned to a full commit SHA; the comment shows the release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check all links at README.md but skips translations files
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          output: ${{ env.REPORT_FILE }}
+          format: markdown
+          ## Do not fail this step on broken links
+          fail: false
+          failIfEmpty: false
+          ## Allow pages replying with 200 (Ok), 204 (No Content),
+          ## 206 (Partial Content) in at most 20 seconds with HTML content.
+          ## max-concurrency was 20, getting network errors
+          args: >-
+            --verbose
+            --accept 200,204,206
+            --header "Accept: text/html"
+            --timeout 20
+            --max-concurrency 3
+            --no-progress
+            README.md
+        env:
+          ## Avoid rate limiting when checking github.com links
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lychee's exit code
+        ## https://github.com/lycheeverse/lychee#exit-codes
+        run: echo Lychee exit with ${{ steps.lychee.outputs.exit_code }}
+
+      - name: Find the last report issue open
+        id: last_issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |name: Links Checker
+
+on:
+  ## Allow triggering this workflow manually via GitHub CLI/web
+  workflow_dispatch:
+
+  ## Run this workflow automatically every month
+  schedule:
+    - cron: '0 0 1 * *'
+
+## Only what the job needs: read the repo, write the report issue
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link_checker:
+    name: Check links and create automated issue if needed
+    runs-on: ubuntu-latest
+    env:
+      REPORT_FILE: links-report
+    steps:
+      ## Check out code using Git
+      ## Actions are pinned to a full commit SHA; the comment shows the release
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check all links at README.md but skips translations files
+        id: lychee
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          output: ${{ env.REPORT_FILE }}
+          format: markdown
+          ## Do not fail this step on broken links
+          fail: false
+          failIfEmpty: false
+          ## Allow pages replying with 200 (Ok), 204 (No Content),
+          ## 206 (Partial Content) in at most 20 seconds with HTML content.
+          ## max-concurrency was 20, getting network errors
+          args: >-
+            --verbose
+            --accept 200,204,206
+            --header "Accept: text/html"
+            --timeout 20
+            --max-concurrency 3
+            --no-progress
+            README.md
+        env:
+          ## Avoid rate limiting when checking github.com links
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Lychee's exit code
+        ## https://github.com/lycheeverse/lychee#exit-codes
+        run: echo Lychee exit with ${{ steps.lychee.outputs.exit_code }}
+
+      - name: Find the last report issue open
+        id: last_issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
